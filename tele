@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Envoltorio para llamar a tele.py comodamente:  ./tele scan
+exec python3 "$(dirname "$0")/tele.py" "$@"

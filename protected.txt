@@ -1,0 +1,81 @@
+# tele — Paquetes PROTEGIDOS
+#
+# Estos paquetes NUNCA se tocan (son criticos para que la TV arranque y funcione).
+# El comando 'debloat' los ignora siempre, aunque aparezcan en bloatlist.txt.
+#
+# Formato: un paquete por linea. Las lineas con '#' se ignoran.
+
+# --- Interfaz y ajustes del sistema ---
+com.android.systemui
+com.android.settings
+com.android.tv.settings
+com.android.providers.settings
+com.android.shell
+
+# --- Instalador de paquetes (necesario para instalar/actualizar apps) ---
+com.android.packageinstaller
+com.google.android.packageinstaller
+com.android.permissioncontroller
+com.google.android.permissioncontroller
+
+# --- Almacenamiento y descargas ---
+com.android.providers.media
+com.android.providers.downloads
+com.android.externalstorage
+com.android.documentsui
+
+# --- Telefonia / red (aunque la TV no use SIM, algunas dependen de esto) ---
+com.android.providers.telephony
+com.android.server.telecom
+com.android.phone
+com.android.wifi
+com.android.se
+com.android.ons
+
+# --- Conectividad y seguridad ---
+com.android.bluetooth
+com.android.nfc
+com.android.keychain
+com.android.certinstaller
+
+# --- Teclado (si lo quitas, no podras escribir) ---
+com.android.inputmethod.latin
+com.google.android.inputmethod.latin
+com.google.android.leanbackkeyboard
+
+# --- Servicios de Google (CRITICOS: quitarlos rompe Play y muchas apps) ---
+com.google.android.gms
+com.google.android.gsf
+com.google.android.ext.services
+com.google.android.ext.shared
+com.android.vending
+
+# --- Launchers de stock (protegidos para no dejar la TV sin inicio) ---
+com.google.android.tvlauncher
+com.google.android.apps.tv.launcherx
+com.android.tv.launcher
+com.android.launcher3
+
+# --- Base ---
+android
+com.android.wallpaper
+com.android.connectivity.resources
+
+# --------------------------------------------------------------------------- #
+# ESPECIFICOS DE ESTA TV (Haier / CVTE / MBX / Amlogic) — NO TOCAR
+# --------------------------------------------------------------------------- #
+com.cvte.haierlauncher
+com.mbx.settingsmbox
+com.gsoft.appinstall
+com.android.defcontainer
+com.android.keyguard
+com.android.inputdevices
+com.android.location.fused
+com.android.provision
+com.meson.videoplayer
+com.amlogic.SubTitleService
+com.android.providers.userdictionary
+
+# NOTA sobre TVs con chip Amlogic (DroidLogic):
+#   Los paquetes 'com.droidlogic.*' a veces son ESENCIALES (video, audio, HDMI).
+#   No los quites a ciegas. Investiga cada uno antes de agregarlo a bloatlist.

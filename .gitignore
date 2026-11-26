@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+env/
+.venv/
+apks/
+backups/
+logs/
+shots/
+*.log
+*.jpeg
+*.jpg
+*.png
+*.json
+!reporte*.json

@@ -1,0 +1,131 @@
+# tele — Lista de bloatware para Android TV
+#
+# Formato:  paquete | categoria | descripcion | riesgo(low|med|high)
+# Las lineas que empiezan con '#' se ignoran.
+#
+# Categorias:
+#   ads       -> publicidad, telemetria, afiliados
+#   google    -> apps de Google que una TV no necesita
+#   aosp      -> apps de sistema AOSP que una TV no necesita
+#   streaming -> apps de streaming preinstaladas (NO se quitan por defecto)
+#   vendor    -> basura del fabricante (agrega aqui lo que veas con 'tele scan')
+#
+# Riesgo: low = seguro, med = revisar, high = puede romper algo.
+# Por defecto solo se tocan: ads, google, aosp.
+
+# --------------------------------------------------------------------------- #
+# ads — publicidad, telemetria y basura de Google
+# --------------------------------------------------------------------------- #
+com.google.android.feedback|ads|Envia reportes de uso a Google|low
+com.google.android.partnersetup|ads|Configura apps de terceros / afiliados|low
+com.google.android.onetimeinitializer|ads|Inicializacion unica, ya no hace falta|low
+com.google.android.configupdater|ads|Actualiza configs de servicios de Google|med
+com.google.android.apps.wellbeing|ads|Bienestar digital (sin uso en TV)|low
+com.google.android.apps.turbo|ads|Device Health Services / bateria|med
+
+# --------------------------------------------------------------------------- #
+# google — apps de Google que una TV no necesita
+# --------------------------------------------------------------------------- #
+com.google.android.apps.tachyon|google|Google Meet / Duo|low
+com.google.android.apps.docs|google|Google Drive|low
+com.google.android.apps.maps|google|Google Maps|low
+com.google.android.apps.photos|google|Google Photos|low
+com.google.android.videos|google|Google TV / Play Peliculas|low
+com.google.android.music|google|Google Play Music (descontinuado)|low
+com.google.android.apps.magazines|google|Play Newsstand (descontinuado)|low
+com.google.android.apps.youtube.music|google|YouTube Music (movil)|low
+com.google.android.youtube.tvmusic|google|YouTube Music para TV|low
+com.google.android.gm|google|Gmail|low
+com.google.android.calendar|google|Google Calendar|low
+com.google.android.keep|google|Google Keep|low
+com.google.android.apps.wallpaper|google|Fondos de pantalla|low
+com.google.android.apps.wallpaper.nexus|google|Fondos de pantalla (Nexus)|low
+com.google.android.tts|google|Sintesis de voz|med
+com.google.android.marvin.talkback|google|TalkBack (accesibilidad)|med
+com.google.android.syncadapters.calendar|google|Sincroniza calendario|low
+com.google.android.syncadapters.contacts|google|Sincroniza contactos|low
+com.google.android.projection.gearhead|google|Android Auto|low
+
+# --------------------------------------------------------------------------- #
+# aosp — apps de sistema AOSP que una TV no necesita
+# --------------------------------------------------------------------------- #
+com.android.chrome|aosp|Navegador Chrome|low
+com.android.gallery3d|aosp|Galeria de fotos|low
+com.android.camera2|aosp|Camara (la TV no tiene)|low
+com.android.deskclock|aosp|Reloj / alarma|low
+com.android.calendar|aosp|Calendario AOSP|low
+com.android.contacts|aosp|Contactos|low
+com.android.providers.contacts|aosp|Base de datos de contactos|low
+com.android.providers.calendar|aosp|Base de datos de calendario|low
+com.android.music|aosp|Reproductor de musica|low
+com.android.soundrecorder|aosp|Grabadora de voz|low
+com.android.voicedialer|aosp|Marcador por voz|low
+com.android.printspooler|aosp|Servicio de impresion|low
+com.android.bips|aosp|Impresion integrada|low
+com.android.htmlviewer|aosp|Visor HTML|low
+com.android.bookmarkprovider|aosp|Marcadores del navegador|low
+com.android.wallpaper.livepicker|aosp|Selector de fondos animados|low
+com.android.wallpapercropper|aosp|Recortador de fondos|low
+com.android.wallpaperbackup|aosp|Respaldo de fondos|low
+com.android.dreams.basic|aosp|Salvapantallas basico|low
+com.android.dreams.phototable|aosp|Salvapantallas de fotos|low
+com.android.egg|aosp|Huevo de Pascua de Android|low
+com.android.traceur|aosp|Herramienta de trazado (debug)|low
+com.android.stk|aosp|SIM Toolkit (solo si la TV no usa SIM)|med
+com.android.cellbroadcastreceiver|aosp|Alertas de celular|med
+com.android.providers.downloads.ui|aosp|Interfaz de descargas|med
+
+# --------------------------------------------------------------------------- #
+# streaming — preinstalado. OPCIONAL: no se quita por defecto.
+# Usa: tele debloat --categories streaming   (para quitarlos)
+# --------------------------------------------------------------------------- #
+com.netflix.ninja|streaming|Netflix|low
+com.amazon.amazonvideo.livingroom|streaming|Amazon Prime Video|low
+com.disney.disneyplus|streaming|Disney+|low
+com.spotify.tv.android|streaming|Spotify TV|low
+com.hulu.plus|streaming|Hulu|low
+com.google.android.youtube.tv|streaming|YouTube para TV|low
+com.hbo.hbonow|streaming|HBO Max|low
+com.wbd.stream|streaming|Max|low
+
+# --------------------------------------------------------------------------- #
+# vendor — basura del fabricante. Esta lista es ESPECIFICA de tu TV
+# (Haier / CVTE / MBX / Amlogic, Android 4.4). Descubierta con 'tele scan'.
+# --------------------------------------------------------------------------- #
+com.cvte.cvtyahooweather|vendor|Widget del clima de Yahoo|low
+com.ecloud.emedia|vendor|Servidor DLNA (EDLNA)|low
+com.cvte.taskmanager|vendor|Limpiador "OneClickCleaner"|low
+com.cvte.photo.pictureViewer|vendor|Visor de fotos de CVTE|low
+com.cvte.mediabrowser|vendor|Explorador multimedia Haier|med
+com.android.cvte.mediabrowser|vendor|Explorador multimedia|med
+com.cvte.filebrowser.activity|vendor|Explorador de archivos|med
+com.cvte.audio.browser|vendor|Reproductor de audio|med
+cn.haier.oem.tv805512.vstoresubclient|vendor|Tienda de apps de Haier|med
+com.haiertvbic.vd|vendor|UMW-VD (componente desconocido)|med
+com.cvte.factorytest|vendor|Menu de pruebas de fabrica|med
+com.amlogic.promptuser|vendor|Aviso de Amlogic|med
+com.ecloud.eairplay|vendor|EPlay (receptor AirPlay)|med
+com.ecloud.eshare.server|vendor|EShare (duplicar pantalla)|med
+com.amlapp.update.otaupgrade|vendor|Actualizador OTA (Amlogic)|med
+com.cvte.otaupdate|vendor|Actualizador OTA (CVTE)|med
+com.cvte.setup.welcome|vendor|Pantalla de bienvenida inicial|med
+
+# --- Apps AOSP de sistema que esta TV no necesita ---
+com.android.quicksearchbox|aosp|Buscador rapido|low
+com.android.browser|aosp|Navegador AOSP (ya tienes Opera/Chrome)|low
+com.android.exchange|aosp|Cliente de correo Exchange|low
+com.svox.pico|aosp|Sintesis de voz PicoTTS|low
+com.android.sharedstoragebackup|aosp|Respaldo de almacenamiento compartido|low
+com.android.backupconfirm|aosp|Confirmacion de respaldos|low
+com.android.vpndialogs|aosp|Dialogos de VPN|low
+com.android.pacprocessor|aosp|Proxy PAC|low
+com.android.proxyhandler|aosp|Manejador de proxy|med
+com.google.android.backuptransport|google|Transporte de respaldos de Google|low
+
+# --- Fondos de pantalla animados (puro adorno, gastan RAM) ---
+com.android.galaxy4|aosp|Fondo animado Galaxy4|low
+com.android.noisefield|aosp|Fondo animado NoiseField|low
+com.android.phasebeam|aosp|Fondo animado PhaseBeam|low
+com.android.magicsmoke|aosp|Fondo animado MagicSmoke|low
+com.android.wallpaper.holospiral|aosp|Fondo animado HoloSpiral|low
+com.android.musicvis|aosp|Visualizador de musica|low
